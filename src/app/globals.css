@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAF7F2; /* Warm Ivory */
+  --foreground: #3E2723; /* Deep Brown */
+  
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-inter);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-inter);
+  
+  --color-gold: #C9A227;
+  --color-gold-hover: #B28F1F;
+  --color-gold-light: #FDF9ED;
+  --color-gold-dark: #8E6D15;
+  --color-gold-50: #FCF9F0;
+  --color-gold-100: #F8F1D9;
+  --color-gold-200: #F0E0B0;
+  --color-gold-300: #E4C87F;
+  --color-gold-400: #D8AF4E;
+  --color-gold-500: #C9A227;
+  --color-gold-600: #B28F1F;
+  --color-gold-700: #8E6D15;
+  --color-gold-800: #6D5211;
+  --color-gold-900: #4F3C0C;
+
+  --color-brown-50: #EFEBE9;
+  --color-brown-100: #D7CCC8;
+  --color-brown-200: #BCAAA4;
+  --color-brown-300: #A1887F;
+  --color-brown-400: #8D6E63;
+  --color-brown-500: #795548;
+  --color-brown-600: #6D4C41;
+  --color-brown-700: #5D4037;
+  --color-brown-800: #4E342E;
+  --color-brown-900: #3E2723;
+  
+  --color-ivory: #FAF7F2;
+  --color-ivory-dark: #EAE4D5;
+  
+  --animate-ken-burns: ken-burns 20s ease-in-out infinite alternate;
+  --animate-bokeh-slow: bokeh-slow 15s ease-in-out infinite alternate;
+  --animate-bokeh-fast: bokeh-fast 10s ease-in-out infinite alternate;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes ken-burns {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes bokeh-slow {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate(40px, -60px) scale(1.2);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-30px, 40px) scale(0.9);
+    opacity: 0.2;
+  }
+}
+
+@keyframes bokeh-fast {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate(-50px, 50px) scale(1.3);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate(30px, -40px) scale(0.85);
+    opacity: 0.15;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Typography styles for premium visual hierarchy */
+h1, h2, h3, h4, h5, h6, .font-serif-luxury {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9A227;
+  border-radius: 5px;
+  border: 2px solid #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3E2723;
+}
+
+/* Custom premium styles */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glassmorphism-dark {
+  background: rgba(62, 39, 35, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 162, 39, 0.2);
+}
+
+.glassmorphism-gold {
+  background: rgba(201, 162, 39, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(201, 162, 39, 0.25);
+}
+
+/* Custom swiper styling overrides */
+.swiper-pagination-bullet-active {
+  background: #C9A227 !important;
+}
+
+.swiper-button-next, .swiper-button-prev {
+  color: #C9A227 !important;
 }
